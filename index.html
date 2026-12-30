@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensostat</title>
+<meta name="claude:search" content="Dansk produktside for Sensostat, en rumtermostat til trådet 24 V gulvvarme. En 3D-model af termostaten drejes, tændes og skilles ad, mens man scroller. Man kan prøve hjulet og skærmen, vælge form og farve og se, om den passer til anlægget. Product landing page with scroll animation.">
+<meta name="description" content="Rumtermostat til trådet 24 V gulvvarme. Bruger ledningerne i væggen, styrer selv varmen og taler med Home Assistant.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#indhold">Gå til indholdet</a>
+
+<header id="top">
+  <a class="logo" href="#indhold" aria-label="Sensostat, til toppen"><i></i>Sensostat</a>
+  <nav aria-label="Sidens afsnit">
+    <a href="#hjulet">Sådan virker den</a>
+    <a href="#prov">Prøv hjulet</a>
+    <a href="#passer">Passer den?</a>
+    <a class="btn" href="#byg">Byg din</a>
+  </nav>
+</header>
+
+<div id="big" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main id="indhold">
+
+  <section class="stage hero" data-stage="hero" style="--h:135">
+    <div class="pin">
+      <div class="copy">
+        <h1>Skru op for gulvet</h1>
+        <p class="lead">Sensostat er en rumtermostat til trådet 24&nbsp;V gulvvarme. Den måler temperatur, fugt og nærvær, styrer selv varmen og bruger ledningerne, der allerede sidder i væggen.</p>
+        <p class="row"><a class="btn hot" href="#byg">Byg din</a><a class="btn line" href="#hjulet">Se den virke</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="hjulet" data-stage="dial" style="--h:260">
+    <div class="pin">
+      <div class="copy">
+        <h2>Et klik er en halv grad</h2>
+        <p>Hjulet stikker ud af siden, lige hvor tommelfingeren rammer. Drej, og skærmen viser det nye mål med det samme.</p>
+        <p>Når flammen tænder, er der åbnet for varmen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="gulvet" data-stage="floor" style="--h:240">
+    <div class="pin">
+      <div class="copy">
+        <h2>Så løber varmen gennem gulvet</h2>
+        <p>Bliver rummet 0,3 grader koldere end målet, åbner termostaten for det varme vand. Den holder åbent i mindst fem minutter, så ventilen ikke står og klapper.</p>
+      </div>
+      <div class="floor" aria-hidden="true">
+        <div class="plane">
+          <svg viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMin slice">
+            <path class="tube" d=""/><path class="cold" d=""/><path class="warm" d=""/><path class="glint" d=""/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="radar" data-stage="radar" style="--h:270">
+    <div class="pin">
+      <div class="copy">
+        <h2>Skærmen tænder, når du kommer</h2>
+        <p>En lille radar mærker, om der er nogen i rummet. Skærmen er slukket, til du er 120&nbsp;cm fra den. Så lyser den, før du når at røre den.</p>
+        <p>Radaren måler kun afstand. Der er hverken kamera eller mikrofon. Home Assistant kan bruge den til at tænde lyset.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="indeni" data-stage="explode" style="--h:290">
+    <div class="pin">
+      <div class="copy">
+        <h2>Hele rummet i én dåse</h2>
+        <p>Varme, tilstedeværelse, temperatur og luftfugtighed kommer fra det samme lille print på væggen.</p>
+      </div>
+      <div class="tags" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="night" id="fly" data-stage="fly" style="--h:210">
+    <div class="pin">
+      <canvas id="billboard" role="img" aria-label="Skærmen viser et fly over huset: flynummer, rute, flytype, højde, fart, afstand og retning"></canvas>
+      <div class="copy">
+        <h2>Hvem flyver der?</h2>
+        <p>Når et fly passerer over huset, kan skærmen vise, hvor det kommer fra, og hvor det skal hen. Det kræver Home Assistant og Flightradar24. Et drej på hjulet, og du har temperaturen igen.</p>
+        <p class="small">Flyet på billedet er et eksempel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage sun" id="prov" data-stage="try" style="--h:140">
+    <div class="pin">
+      <div class="copy">
+        <h2>Prøv hjulet</h2>
+        <p>Tag fat i hjulet på modellen, eller brug knapperne. Her varmer rummet op på få sekunder.</p>
+        <div class="keys" role="group" aria-label="Betjen hjulet">
+          <button id="kDown" type="button"><b aria-hidden="true">↺</b>Drej ned</button>
+          <button id="kUp" type="button"><b aria-hidden="true">↻</b>Drej op</button>
+          <button id="kPress" type="button"><b aria-hidden="true">●</b>Tryk</button>
+          <button id="kHold" type="button"><b aria-hidden="true">◉</b>Hold inde</button>
+        </div>
+        <p class="say" id="say" role="status">Du er på forsiden. Drej for at vælge temperatur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage sun" id="byg" data-stage="build" style="--h:140">
+    <div class="pin">
+      <div class="copy">
+        <h2>Vælg form og farve</h2>
+        <p>Tag fat i modellen, og drej den rundt.</p>
+        <div class="pick"><h3 id="lShape">Form</h3><div class="shapes" id="shapes" role="group" aria-labelledby="lShape"></div></div>
+        <div class="pick two">
+          <div><h3 id="lCover">Kabinet</h3><div class="dots" id="covers" role="group" aria-labelledby="lCover"></div></div>
+          <div><h3 id="lDial">Hjul</h3><div class="dots" id="dials" role="group" aria-labelledby="lDial"></div></div>
+        </div>
+        <p class="sum" id="sum" role="status"></p>
+        <p class="row"><a class="btn hot order" href="#bestil">Kopiér din opsætning</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid local" id="lokalt">
+    <div class="wrap">
+      <h2>Varmen passer sig selv, også når nettet er nede</h2>
+      <div class="cols">
+        <div>
+          <h3>Uden internet</h3>
+          <p>Termostaten regner selv ud, hvornår der skal varme på. Den husker mål og tilstand efter en strømafbrydelse. Der er ingen batterier, ingen konto og ingen sky.</p>
+        </div>
+        <div>
+          <h3>Med Home Assistant</h3>
+          <p>Forbindelsen er krypteret og går kun over dit eget netværk. Du får temperatur, luftfugtighed, varme og tilstedeværelse for hvert rum, og hjulet kan sende tre handlinger den anden vej.</p>
+        </div>
+        <div>
+          <h3>Hvis føleren svigter</h3>
+          <p>Kommer der ingen måling i 10 minutter, lukker termostaten for varmen og skriver »Ingen temperatur«. Den starter igen af sig selv, når føleren svarer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid fit" id="passer">
+    <div class="wrap">
+      <div class="fitgrid">
+        <div>
+          <h2>Tre ledninger, to skruer</h2>
+          <p>Den gamle termostat af, den nye på. Der skal ikke trækkes kabler, for strømmen kommer gennem dem, du har.</p>
+          <ul class="yes">
+            <li>Trådet gulvvarme med 24&nbsp;V vekselstrøm</li>
+            <li>Tre ledninger ved termostaten: to til strøm og én til ventilen</li>
+            <li>Udviklet til og afprøvet på et Megatherm-anlæg</li>
+          </ul>
+          <ul class="no">
+            <li>Aldrig på 230&nbsp;V</li>
+            <li>Ikke til trådløse anlæg eller termostater med kun to ledninger</li>
+          </ul>
+        </div>
+        <figure>
+          <svg id="wires" viewBox="0 0 560 420" role="img" aria-label="Tre ledninger fra væggen til klemmerne 24V, 0V og OUT">
+            <path class="wire" pathLength="1" d="M70 -10 C70 150 150 130 150 262" stroke="#2f7fd0"/>
+            <path class="wire" pathLength="1" d="M280 -10 C280 90 280 150 280 262" stroke="#7b4a2b"/>
+            <path class="wire" pathLength="1" d="M490 -10 C490 150 410 130 410 262" stroke="#4fa03f"/>
+            <path class="wire stripe" pathLength="60" d="M490 -10 C490 150 410 130 410 262" stroke="#ffd84a"/>
+            <rect x="70" y="250" width="420" height="104" rx="6" fill="#2f8f5b"/>
+            <rect x="70" y="250" width="420" height="26" fill="#247349"/>
+            <g fill="#d5d9dc"><circle cx="150" cy="314" r="27"/><circle cx="280" cy="314" r="27"/><circle cx="410" cy="314" r="27"/></g>
+            <g stroke="#6b7278" stroke-width="7" stroke-linecap="round"><path d="M135 306l30 16"/><path d="M264 322l32-16"/><path d="M394 312h32"/></g>
+            <g class="wl" text-anchor="middle"><text x="150" y="392">24V~</text><text x="280" y="392">0V</text><text x="410" y="392">OUT</text></g>
+          </svg>
+          <figcaption>Farverne er målt på ét Megatherm-anlæg: blå, brun og gulgrøn. De kan være anderledes hos dig, så mål altid efter, før du forbinder.</figcaption>
+        </figure>
+      </div>
+      <dl class="spec" id="spec"></dl>
+    </div>
+  </section>
+
+  <section class="solid faq" id="svar">
+    <div class="wrap">
+      <h2>Godt at vide</h2>
+      <div>
+        <details><summary>Skal jeg have Home Assistant?</summary><p>Nej. Temperatur, mål og varme virker på selve termostaten uden wifi. Home Assistant giver fjernstyring, historik, lys efter tilstedeværelse og fly på skærmen.</p></details>
+        <details><summary>Hvor sidder temperaturføleren?</summary><p>Nederst, på en tunge af printet, der er skåret fri af resten. En væg i kabinettet holder varmen fra elektronikken væk, og luften kommer ind gennem sprækkerne.</p></details>
+        <details><summary>Kan den styre flere ventiler i samme rum?</summary><p>Udgangen er beregnet til 2&nbsp;A. Det svarer på papiret til flere telestater i samme rum, men styreboksens transformer sætter også en grænse.</p></details>
+        <details><summary>Kan jeg opdatere den?</summary><p>Ja, over wifi. Softwaren er bygget på ESPHome, som er åben kildekode. Der er ét lille opsætningsark for hvert rum.</p></details>
+        <details><summary>Hvad koster den, og hvornår kan jeg få den?</summary><p>Pris og levering er ikke fastlagt endnu. Printet kører i dag i et rigtigt hus. Kabinetterne på siden er vist som 3D-modeller af de færdige tegninger.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid end" id="bestil">
+    <div class="wrap">
+      <h2>Hvilket rum skal have den første?</h2>
+      <p class="sum" id="sum2"></p>
+      <p class="row"><button class="btn hot" id="order" type="button">Kopiér din opsætning</button><a class="btn line" href="#byg">Skift form eller farve</a></p>
+      <p class="small" id="orderNote" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Sensostat</strong>
+    <p>Rumtermostat til trådet 24&nbsp;V gulvvarme. Kun til 24&nbsp;V vekselstrøm.</p>
+    <p><a href="#hjulet">Sådan virker den</a> <a href="#prov">Prøv hjulet</a> <a href="#byg">Byg din</a> <a href="#passer">Passer den?</a> <a href="#svar">Godt at vide</a></p>
+    <p class="small">Uafhængigt produkt. Megatherm, Home Assistant og Flightradar24 tilhører deres ejere.</p>
+  </div>
+</footer>
+
+<noscript><style>#scene{display:none}</style></noscript>
+<script src="vendor/three-0.160.0.min.js"></script>
+<script src="models/facet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
